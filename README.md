@@ -31,7 +31,6 @@ symbol_value = {
     "D": 2,
 }
 
-
 def check_winnings(columns, lines, bet, values):
     winnings = 0
     winnings_lines = []
@@ -57,7 +56,7 @@ def get_slots_spins(rows, cols, symbols):
         for _ in range(symbol_count):
             all_symbols.append(symbol)
 
-    column = []
+    columns = []
     for _ in range(cols):
         column = []
         current_symbols = all_symbols[:]
@@ -65,9 +64,10 @@ def get_slots_spins(rows, cols, symbols):
             value = random.randint(current_symbols)
             current_symbols.remove(value)
             column.append(value)
-    column.append(column)
 
-    return column
+        columns.append(column)
+
+    return columns
 
 
 def print_slots_spins(columns):
