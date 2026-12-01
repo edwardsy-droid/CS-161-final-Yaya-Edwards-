@@ -1,12 +1,10 @@
-# CS-161-final-Yaya-Edwards-
-
 ########################################################
 #
 # Task:
 # Author: -->Yaya Edwards<--
 # Date: -->Dec 6 2026<--
 # Filename:slot_machin.py
-# Folder: 
+# Folder:
 ########################################################
 from functools import total_ordering
 
@@ -135,12 +133,11 @@ def get_bet():
     return amount
 
 
-def main():
+def spin(balance):
     balance = deposit()
     lines = get_number_of_slots()
 
     while True:
-
         bet = get_bet()
         total_bet = lines * bet
 
@@ -156,9 +153,15 @@ def main():
     winnings, winnings_lines = check_winnings(slots, lines, bet, symbol_value)
     print(f"you win {winnings}.")
     print(f"you won on lines:" * winnings_lines)
+    return winnings - total_bet
 
-
+ def main():
+     balance = deposit()
+     while True:
+         print(f"Your current balance is ${balance}")
+         answer = input("press to continue and (q to quit).")
+         if answer == "q":
+             break
+         balance += spin(balance)
+    print(f"You left with ${balance}")
 main()
-
-balance = deposit()
-while True
