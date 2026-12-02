@@ -1,3 +1,11 @@
+########################################################
+# Task: slot game
+# Author: -->Yaya Edwards<--
+# Date: -->Dec 6 2026<--
+# Filename: slot_machine.py
+# Folder: CS161_Final_Yaya-Edwards
+########################################################
+
 import random
 
 MAX_LINE = 3
@@ -112,7 +120,7 @@ def get_number_of_slots():
 def get_bet():
     while True:
 
-        amount = input(f"How much would you like to bet? $ ")
+        amount = input(f"How much would you like to bet? $")
 
         if amount.isdigit():
             amount = int(amount)
@@ -147,7 +155,7 @@ def spin(balance):
     slots = get_slot_machine_spin(ROWS, COLS, symbol_count)
     print_slots_spins(slots)
     winnings, winnings_lines = check_winnings(slots, lines, bet, symbol_value)
-    print(f"you win {winnings}.")
+    print(f"you win {winnings}$.")
     print(f"you won on lines: {winnings_lines}")
     print()
     return winnings - total_bet
@@ -157,15 +165,23 @@ def main():
 
      while True:
          print(f"Your current balance is ${balance}")
-         answer = input("press to continue or (q to quit). ").lower()
+         answer = input("press to continue or (Q to quit). ").upper()
 
-         if answer == "q":
+         if answer == "Q":
+             print("Thanks for playing!")
+             print(f"You left with ${balance}")
              break
          balance += spin(balance)
-     print(f"You left with ${balance}")
-print()
+
+         if balance <= 0:
+             print("Sorry, you lost and have 0 $")
+             play_again = input("Would you like to play again? (Y/N) ").upper()
+             print()
+
+             if play_again == "Y":
+                 main()
+             else:
+                print("Thanks for playing!")
+                print(f"You left with ${balance}")
+             break
 main()
-
-
-
-total bet is
