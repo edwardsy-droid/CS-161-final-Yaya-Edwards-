@@ -1,21 +1,11 @@
-########################################################
-#
-# Task:
-# Author: -->Yaya Edwards<--
-# Date: -->Dec 6 2026<--
-# Filename:slot_machin.py
-# Folder:
-########################################################
-from functools import total_ordering
-
 import random
 
 MAX_LINE = 3
 MAX_BET = 100
 MIN_BET = 1
 
-ROW = 3
-COL = 3
+ROWS = 3
+COLS = 3
 
 symbol_count = {
     "A": 2,
@@ -31,7 +21,7 @@ symbol_value = {
     "D": 2,
 }
 
-def check_winnings(columns, lines, bet, values):
+def check_winnings( columns, lines, bet, values):
     winnings = 0
     winnings_lines = []
 
@@ -42,6 +32,7 @@ def check_winnings(columns, lines, bet, values):
             symbol_check = column[line]
             if symbol != symbol_check:
                 break
+
         else:
             winnings += values[symbol] * bet
             winnings_lines.append(line + 1)
@@ -49,19 +40,21 @@ def check_winnings(columns, lines, bet, values):
     return winnings, winnings_lines
 
 
-def get_slots_spins(rows, cols, symbols):
+def get_slot_machine_spin(rows, cols, symbols):
     all_symbols = []
 
-    for symbol, symbol_count in symbols.items():
-        for _ in range(symbol_count):
+    for symbol, symbol_counts in symbols.items():
+
+        for _ in range(symbol_counts):
             all_symbols.append(symbol)
 
     columns = []
     for _ in range(cols):
         column = []
         current_symbols = all_symbols[:]
+
         for _ in range(rows):
-            value = random.randint(current_symbols)
+            value = random.choice(current_symbols)
             current_symbols.remove(value)
             column.append(value)
 
@@ -97,7 +90,7 @@ def deposit():
 
 def get_number_of_slots():
     while True:
-
+        print()
         lines = input(F"How many lines would you like to bet on 1-{MAX_LINE}? ")
 
         if lines.isdigit():
@@ -106,10 +99,12 @@ def get_number_of_slots():
             if 1 <= lines <= MAX_LINE:
                 break
             else:
-                print("Sorry, you can't bet zero slots. ")
+                print("Must be a number a valid number of lines, try again. ")
+                print()
 
         else:
-            print("Must be a number a valid number of lines, try again. ")
+            print("Sorry, you can't bet zero slots. ")
+            print()
 
     return lines
 
@@ -124,44 +119,53 @@ def get_bet():
 
             if not MIN_BET <= amount <= MAX_BET:
                 print(f"Sorry, must bet between ${MIN_BET} - ${MAX_BET} ")
+                print()
+
             else:
                 break
-
         else:
             print("Sorry, not a valid input, try again. $ ")
+            print()
 
     return amount
 
-
 def spin(balance):
-    balance = deposit()
     lines = get_number_of_slots()
 
     while True:
         bet = get_bet()
-        total_bet = lines * bet
+        total_bet = bet * lines
 
         if total_bet > balance:
             print(f"Sorry, you do not have enough money to bet that amount, you currently have ${balance}")
         else:
             break
 
-    print(f"You bet ${bet} on {lines} lines. total bet is ${total_bet}")
+    print(f"You bet ${bet} on {lines} lines. Total bet is ${total_bet}")
+    print()
 
-    slot = get_slots_spins(ROWS, COLS, symbol_count)
-    print_slots_spins(slot)
+    slots = get_slot_machine_spin(ROWS, COLS, symbol_count)
+    print_slots_spins(slots)
     winnings, winnings_lines = check_winnings(slots, lines, bet, symbol_value)
     print(f"you win {winnings}.")
-    print(f"you won on lines:" * winnings_lines)
+    print(f"you won on lines: {winnings_lines}")
+    print()
     return winnings - total_bet
 
- def main():
+def main():
      balance = deposit()
+
      while True:
          print(f"Your current balance is ${balance}")
-         answer = input("press to continue and (q to quit).")
+         answer = input("press to continue or (q to quit). ").lower()
+
          if answer == "q":
              break
          balance += spin(balance)
-    print(f"You left with ${balance}")
+     print(f"You left with ${balance}")
+print()
 main()
+
+
+
+total bet is
