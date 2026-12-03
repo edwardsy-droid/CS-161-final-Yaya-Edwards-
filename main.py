@@ -90,9 +90,9 @@ def deposit():
             if amount > 0:
                 break
             else:
-                print("Sorry, you can't deposit zero. $ ")
+                print("Sorry, you can't deposit zero, try again. $")
         else:
-            print("Sorry, not a valid input, try again. $ ")
+            print("Sorry, not a valid input, try again. $")
     return amount
 
 
@@ -108,11 +108,8 @@ def get_number_of_slots():
                 break
             else:
                 print("Must be a number a valid number of lines, try again. ")
-                print()
-
         else:
-            print("Sorry, you can't bet zero slots. ")
-            print()
+            print("Sorry, you can't bet on zero slots try again. ")
 
     return lines
 
@@ -146,6 +143,8 @@ def spin(balance):
 
         if total_bet > balance:
             print(f"Sorry, you do not have enough money to bet that amount, you currently have ${balance}")
+            print()
+
         else:
             break
 
@@ -155,7 +154,7 @@ def spin(balance):
     slots = get_slot_machine_spin(ROWS, COLS, symbol_count)
     print_slots_spins(slots)
     winnings, winnings_lines = check_winnings(slots, lines, bet, symbol_value)
-    print(f"you win {winnings}$.")
+    print(f"you win ${winnings}.")
     print(f"you won on lines: {winnings_lines}")
     print()
     return winnings - total_bet
@@ -165,7 +164,7 @@ def main():
 
      while True:
          print(f"Your current balance is ${balance}")
-         answer = input("press to continue or (Q to quit). ").upper()
+         answer = input("Press enter to continue or (Q to quit). ").upper()
 
          if answer == "Q":
              print("Thanks for playing!")
@@ -174,7 +173,8 @@ def main():
          balance += spin(balance)
 
          if balance <= 0:
-             print("Sorry, you lost and have 0 $")
+             print("Sorry, you lost and have $0")
+
              play_again = input("Would you like to play again? (Y/N) ").upper()
              print()
 
