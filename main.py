@@ -70,7 +70,6 @@ def get_slot_machine_spin(rows, cols, symbols):
 
     return columns
 
-
 def print_slots_spins(columns):
     for row in range(len(columns[0])):
         for i, column in enumerate(columns):
@@ -80,25 +79,28 @@ def print_slots_spins(columns):
                 print(column[row], end="")
         print()
 
-
 def deposit():
     while True:
+        print()
+
         amount = input(f"How much would you like to deposit? $")
         if amount.isdigit():
             amount = int(amount)
 
             if amount > 0:
                 break
-            else:
-                print("Sorry, you can't deposit zero, try again. $")
+            elif amount <= 0:
+                print("Sorry, you can't deposit 0$, try again. $")
         else:
             print("Sorry, not a valid input, try again. $")
     return amount
 
+print("Must be a number a valid number of lines, try again. ")
 
 def get_number_of_slots():
     while True:
         print()
+
         lines = input(F"How many lines would you like to bet on 1-{MAX_LINE}? ")
 
         if lines.isdigit():
@@ -106,32 +108,31 @@ def get_number_of_slots():
 
             if 1 <= lines <= MAX_LINE:
                 break
+            elif lines <= 0:
+                print("Sorry, you can't bet on zero lines try again. ")
             else:
-                print("Must be a number a valid number of lines, try again. ")
+                print(f"Must be between 1 and {MAX_LINE}, try again. ")
         else:
-            print("Sorry, you can't bet on zero slots try again. ")
-
+                print("Must be a number a valid number of lines, try again. ")
     return lines
-
 
 def get_bet():
     while True:
+        print()
 
         amount = input(f"How much would you like to bet? $")
 
         if amount.isdigit():
             amount = int(amount)
 
-            if not MIN_BET <= amount <= MAX_BET:
-                print(f"Sorry, must bet between ${MIN_BET} - ${MAX_BET} ")
-                print()
-
-            else:
+            if MIN_BET <= amount <= MAX_BET:
                 break
+            elif amount <= 0:
+                print("Sorry, you can't bet $0, try again. ")
+            else:
+                print(f"Sorry, must bet between ${MIN_BET}-${MAX_BET} ")
         else:
-            print("Sorry, not a valid input, try again. $")
-            print()
-
+            print("Must be a number a valid bet, try again. ")
     return amount
 
 def spin(balance):
@@ -143,8 +144,6 @@ def spin(balance):
 
         if total_bet > balance:
             print(f"Sorry, you do not have enough money to bet that amount, you currently have ${balance}")
-            print()
-
         else:
             break
 
@@ -154,15 +153,15 @@ def spin(balance):
     slots = get_slot_machine_spin(ROWS, COLS, symbol_count)
     print_slots_spins(slots)
     winnings, winnings_lines = check_winnings(slots, lines, bet, symbol_value)
-    print(f"you win ${winnings}.")
-    print(f"you won on lines: {winnings_lines}")
-    print()
+    print(f"You win ${winnings}.")
+    print(f"You won on lines: {winnings_lines}")
     return winnings - total_bet
 
 def main():
      balance = deposit()
 
      while True:
+         print()
          print(f"Your current balance is ${balance}")
          answer = input("Press enter to continue or (Q to quit). ").upper()
 
@@ -173,15 +172,15 @@ def main():
          balance += spin(balance)
 
          if balance <= 0:
+             print()
              print("Sorry, you lost and have $0")
 
              play_again = input("Would you like to play again? (Y/N) ").upper()
-             print()
 
              if play_again == "Y":
                  main()
              else:
-                print("Thanks for playing!")
                 print(f"You left with ${balance}")
+                print("Thanks for playing!")
              break
 main()
