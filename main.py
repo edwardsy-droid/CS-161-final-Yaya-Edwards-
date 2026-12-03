@@ -83,7 +83,7 @@ def print_slots_spins(columns):
 
 def deposit():
     while True:
-        amount = input(f"How much would you like to deposit? $ ")
+        amount = input(f"How much would you like to deposit? $")
         if amount.isdigit():
             amount = int(amount)
 
@@ -132,7 +132,7 @@ def get_bet():
             else:
                 break
         else:
-            print("Sorry, not a valid input, try again. $ ")
+            print("Sorry, not a valid input, try again. $")
             print()
 
     return amount
