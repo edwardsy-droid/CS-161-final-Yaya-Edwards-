@@ -90,7 +90,7 @@ def deposit():
             if amount > 0:
                 break
             elif amount <= 0:
-                print("Sorry, you can't deposit 0$, try again. $")
+                print("Sorry, you can't deposit 0$, try again. ")
         else:
             print("Sorry, not a valid input, try again. $")
     return amount
